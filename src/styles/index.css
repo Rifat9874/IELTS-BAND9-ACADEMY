@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/onest';
+@import '@fontsource-variable/anek-bangla';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens — change colours centrally here. */
+:root {
+  --background: #f6f8fb;
+  --foreground: #0f2747;
+  --surface: #ffffff;
+  --surface-2: #eef3f8;
+  --muted: #e3eaf2;
+  --muted-foreground: #4a5b70;
+  --border: #d5dfea;
+  --primary: #0f2747;
+  --primary-foreground: #ffffff;
+  --secondary: #0b7d70;
+  --secondary-foreground: #ffffff;
+  --accent: #e8a33d;
+  --accent-foreground: #2b1a00;
+  --success: #07655a;
+  --success-soft: #dff3ef;
+  --danger: #b4232f;
+  --danger-soft: #fbe5e7;
+  --warning-soft: #fdf1dc;
+  --ring: #2f6fd6;
+  --highlight: #ffe58a;
+  --ladder-0: #d9e3ee;
+  --ladder-1: #b3c7dd;
+  --ladder-2: #7f9fc2;
+  --ladder-3: #4f77a3;
+  --ladder-4: #2b5280;
+  --ladder-5: #0f2747;
+}
+
+.dark {
+  --background: #0a1422;
+  --foreground: #e6edf6;
+  --surface: #101d31;
+  --surface-2: #15253d;
+  --muted: #1b2c47;
+  --muted-foreground: #a3b3c7;
+  --border: #233653;
+  --primary: #a9c8f5;
+  --primary-foreground: #0a1422;
+  --secondary: #4fd1bd;
+  --secondary-foreground: #04201c;
+  --accent: #f0b85e;
+  --accent-foreground: #2b1a00;
+  --success: #4fd1bd;
+  --success-soft: #0f3330;
+  --danger: #ff8a93;
+  --danger-soft: #3a1a20;
+  --warning-soft: #33280f;
+  --ring: #8cb6ff;
+  --highlight: #6b5a12;
+  --ladder-0: #1d2e48;
+  --ladder-1: #25406a;
+  --ladder-2: #2f568c;
+  --ladder-3: #5b8bd1;
+  --ladder-4: #6e97d1;
+  --ladder-5: #a9c8f5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-ring: var(--ring);
+  --font-display: 'Bricolage Grotesque Variable', 'Anek Bangla Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Onest Variable', 'Anek Bangla Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: 'Anek Bangla Variable', 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
+  --radius-control: 10px;
+  --radius-panel: 18px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  /* Bangla script needs a little more line height and a Bangla-first stack. */
+  html[lang='bn'] body {
+    font-family: var(--font-bangla);
+    line-height: 1.75;
+  }
+  [lang='bn'] {
+    font-family: var(--font-bangla);
+  }
+  /* English exam content inside the Bangla interface keeps the Latin typefaces. */
+  html[lang='bn'] [lang='en'] {
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+  html[lang='bn'] [lang='en'] :is(h1, h2, h3),
+  html[lang='bn'] :is(h1, h2, h3)[lang='en'] {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  html[lang='bn'] h1, html[lang='bn'] h2, html[lang='bn'] h3 {
+    font-family: var(--font-bangla);
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection { background: var(--highlight); color: inherit; }
+  mark.reading-hl { background: var(--highlight); color: inherit; border-radius: 2px; padding: 0 1px; }
+  button, [role='button'], a { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+  .prose-body p + p { margin-top: 0.85em; }
+  .prose-body { max-width: 72ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes ladder-rise {
+  from { transform: scaleX(0.08); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+.ladder-rung {
+  transform-origin: left center;
+  animation: ladder-rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}

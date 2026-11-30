@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>IELTS Band 9 Academy — Free IELTS preparation in English and Bangla</title>
+    <meta name="description" content="A free, bilingual (English and Bangla) IELTS Academic learning platform: beginner lessons, grammar, vocabulary, listening, reading, writing and speaking practice, study planner and progress tracking. No sign-up." />
+    <meta name="theme-color" content="#0f2747" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="IELTS Band 9 Academy" />
+    <meta property="og:description" content="From absolute beginner to IELTS Band 9 preparation. Free lessons and practice in English and Bangla." />
+    <meta property="og:image" content="/images/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var p = JSON.parse(localStorage.getItem('ib9.preferences') || '{}');
+        var dark = p.theme ? p.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+        if (p.lang === 'bn') document.documentElement.lang = 'bn';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <noscript>IELTS Band 9 Academy needs JavaScript to run the interactive lessons and practice.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
