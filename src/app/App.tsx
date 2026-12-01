@@ -1,5 +1,6 @@
 import { lazy } from 'react'
 import { createBrowserRouter, createMemoryRouter, RouterProvider, type RouteObject } from 'react-router-dom'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { PreferencesProvider } from '@/i18n'
 import { AppShell } from '@/components/layout/AppShell'
 import { ErrorBoundary } from '@/components/common/ErrorBoundary'
@@ -104,6 +105,7 @@ export function App() {
       <PreferencesProvider>
         {IS_SANDBOX_PREVIEW && <PreviewBanner />}
         <RouterProvider router={router} />
+        <SpeedInsights />
       </PreferencesProvider>
     </ErrorBoundary>
   )
