@@ -94,3 +94,51 @@ test('settings: export, erase and Bangla interface', async ({ page }) => {
   await page.getByTestId('confirm-action').click()
   await expect(page.getByText('সব লোকাল ডেটা মুছে ফেলা হয়েছে।')).toBeVisible()
 })
+
+test('Journey 5: full reading test (practice) scores 40 questions across 3 passages with a band estimate', async ({ page }) => {
+  const errors = trackErrors(page)
+  await page.goto('/reading')
+  await page.getByTestId('full-test-card').first().getByRole('link', { name: 'Practice mode' }).click()
+  await expect(page).toHaveURL(/\/reading\/test\/reading-test-1\?mode=practice/)
+  await expect(page.getByRole('heading', { level: 2, name: 'The Return of the Golden Fibre' })).toBeVisible()
+  await page.locator('#question-rt1-q1').getByLabel('TRUE').check()
+  // Jump to a Passage 2 question via the navigator: the passage switches too.
+  await page.getByRole('navigation', { name: 'Question navigator' }).getByRole('button', { name: /^Question 14/ }).click()
+  await expect(page.getByRole('heading', { level: 2, name: 'Why Songs Get Stuck in Our Heads' })).toBeVisible()
+  await page.locator('#question-rt1-q14').getByRole('combobox').selectOption('i. A common experience with an unusual name')
+  await page.getByTestId('quiz-submit').click()
+  await expect(page.getByTestId('quiz-result')).toContainText('2 of 40 correct')
+  await expect(page.getByTestId('band-estimate')).toContainText('below 4.0')
+  expect(errors).toEqual([])
+})
+
+test('Journey 6: full listening test (exam) has 4 parts and 40 questions, transcript locked', async ({ page }) => {
+  await page.goto('/listening/test/listening-test-1?mode=exam')
+  await expect(page.getByRole('navigation', { name: 'Question navigator' }).getByRole('button')).toHaveCount(40)
+  await expect(page.getByText('The transcript unlocks after you submit.')).toBeVisible()
+  await page.getByRole('button', { name: 'Part 4' }).click()
+  await expect(page.locator('#question-lt1-q31')).toBeVisible()
+  await expect(page.locator('#question-lt1-q1')).toBeHidden()
+})
+
+test('Journey 7: writing test tracks the 4-paragraph Task 2 structure', async ({ page }) => {
+  await page.goto('/writing/test/writing-test-1?mode=practice')
+  await page.getByRole('button', { name: /^Task 2/ }).click()
+  await page.getByTestId('essay').fill('Intro paragraph here.\n\nFirst argument here.\n\nSecond argument here.')
+  const structure = page.getByTestId('essay-structure')
+  await expect(structure).toContainText('Argument 2 · 3 words')
+  await expect(structure).toContainText('Conclusion · not written yet')
+  await page.getByRole('button', { name: /^Task 1/ }).click()
+  await expect(page.getByTestId('essay')).toHaveValue('')
+})
+
+test('Journey 8: speaking test (practice) walks through Part 1 with sample answers', async ({ page }) => {
+  await page.goto('/speaking/test/speaking-test-1?mode=practice')
+  await page.getByRole('checkbox').uncheck()
+  await page.getByTestId('speaking-begin').click()
+  await expect(page.getByTestId('speaking-question')).toHaveText('What is your full name?')
+  await page.getByRole('button', { name: 'Show sample answer' }).click()
+  await expect(page.getByText(/Tanvir Ahmed Chowdhury/)).toBeVisible()
+  await page.getByTestId('speaking-next').click()
+  await expect(page.getByTestId('speaking-question')).toHaveText('Does your name have a special meaning?')
+})

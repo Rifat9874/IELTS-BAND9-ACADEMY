@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
   CourseSchema, LessonSchema, ListeningSchema, MockTestSchema, QuestionSchema, ReadingSchema, ResourceSchema,
-  SpeakingPromptSchema, VocabSchema, WritingTaskSchema, type Question,
+  SpeakingPromptSchema, VocabSchema, WritingTaskSchema, ListeningTestSchema, ReadingTestSchema, WritingTestSchema, SpeakingTestSchema, type Question,
 } from '@/content/schema'
 import {
   courses, getLesson, getListening, getReading, getWriting, lessons, listeningExercises, mockTests,
   readingPassages, resources, speakingPrompts, vocabulary, writingTasks, allQuestionsOf,
+  listeningTests, readingTests, writingTests, speakingTests, getSpeaking,
 } from '@/content'
 import { diagnosticQuestions } from '@/content/diagnostic'
 import { demoQuestions } from '@/content/demo'
@@ -27,7 +28,7 @@ function perfectAnswer(q: Question) {
   switch (q.type) {
     case 'mcq': return q.answer
     case 'tf': return q.answer
-    case 'tfng': case 'ynng': return q.answer
+    case 'tfng': case 'ynng': case 'pick': return q.answer
     case 'fill': case 'short': case 'correction': return q.answers[0]
     case 'matching': return q.pairs.map((p) => p.right)
     case 'ordering': return [...q.items]
@@ -77,6 +78,10 @@ describe('content library', () => {
       if (q.type === 'matching') {
         expect(new Set(q.pairs.map((p) => p.right)).size, `${q.id} ambiguous matching`).toBe(q.pairs.length)
       }
+      if (q.type === 'pick') {
+        expect(q.options, `${q.id} answer not in options`).toContain(q.answer)
+        expect(new Set(q.options).size, `${q.id} duplicate options`).toBe(q.options.length)
+      }
       if (q.type === 'ordering') expect(new Set(q.items).size, `${q.id} duplicate items`).toBe(q.items.length)
       expect(q.explanation.en.length, q.id).toBeGreaterThan(5)
       expect(scoreQuestion(q, perfectAnswer(q)).correct, `${q.id} perfect answer rejected`).toBe(true)
@@ -111,5 +116,83 @@ describe('content library', () => {
     for (const w of writingTasks.filter((t) => t.task === 1)) expect(!!w.chart || !!w.steps?.length, w.id).toBe(true)
     for (const r of resources) expect(r.url.startsWith('https://')).toBe(true)
     for (const w of writingTasks) if (w.modelAnswer) expect(countWords(w.modelAnswer), w.id).toBeGreaterThanOrEqual(w.minWords)
+  })
+})
+
+describe('full-length tests follow the real IELTS format', () => {
+  it('validates every test definition', () => {
+    listeningTests.forEach((t) => expect(() => ListeningTestSchema.parse(t), t.id).not.toThrow())
+    readingTests.forEach((t) => expect(() => ReadingTestSchema.parse(t), t.id).not.toThrow())
+    writingTests.forEach((t) => expect(() => WritingTestSchema.parse(t), t.id).not.toThrow())
+    speakingTests.forEach((t) => expect(() => SpeakingTestSchema.parse(t), t.id).not.toThrow())
+  })
+
+  it('Listening: 4 parts × 10 questions, dialogue/monologue alternating, getting faster', () => {
+    for (const t of listeningTests) {
+      const parts = t.parts.map((id) => getListening(id))
+      parts.forEach((p, i) => {
+        expect(p, `${t.id} part ${i + 1}`).toBeDefined()
+        expect(p!.part).toBe(i + 1)
+        expect(allQuestionsOf(p!.groups).length, `${p!.id} questions`).toBe(10)
+        expect(p!.format).toBe(i % 2 === 0 ? 'dialogue' : 'monologue')
+        p!.groups.forEach((g) => expect(g.section, `${p!.id} group section`).toBe(i + 1))
+      })
+      const rates = parts.map((p) => p!.rate ?? 1)
+      for (let i = 1; i < rates.length; i++) expect(rates[i]!, `${t.id} speed must increase`).toBeGreaterThan(rates[i - 1]!)
+    }
+  })
+
+  it('Reading: 3 passages, 13–14 questions each, 40 in total', () => {
+    for (const t of readingTests) {
+      const counts = t.passages.map((id, i) => {
+        const p = getReading(id)
+        expect(p, `${t.id} passage ${id}`).toBeDefined()
+        p!.groups.forEach((g) => expect(g.section, `${id} group section`).toBe(i + 1))
+        return allQuestionsOf(p!.groups).length
+      })
+      counts.forEach((c) => expect(c).toBeGreaterThanOrEqual(13))
+      counts.forEach((c) => expect(c).toBeLessThanOrEqual(14))
+      expect(counts.reduce((a, b) => a + b, 0), t.id).toBe(40)
+    }
+  })
+
+  it('Writing: each test pairs a Task 1 (150 words) with a Task 2 (250 words)', () => {
+    for (const t of writingTests) {
+      const t1 = getWriting(t.task1)
+      const t2 = getWriting(t.task2)
+      expect(t1?.task, t.id).toBe(1)
+      expect(t2?.task, t.id).toBe(2)
+      expect(t1!.minWords + t2!.minWords).toBe(400)
+      expect(t1!.minutes + t2!.minutes).toBe(60)
+    }
+  })
+
+  it('Speaking: Part 1 and Part 3 have 5–7 questions; Part 2 cue cards link to a discussion', () => {
+    for (const s of speakingPrompts) {
+      if (s.part !== 2) {
+        expect(s.questions.length, s.id).toBeGreaterThanOrEqual(5)
+        expect(s.questions.length, s.id).toBeLessThanOrEqual(7)
+      } else {
+        expect(s.cueCard, s.id).toBeDefined()
+        expect(s.category, s.id).toBeDefined()
+        if (s.followUp) expect(getSpeaking(s.followUp)?.part, `${s.id} → ${s.followUp}`).toBe(3)
+      }
+      if (s.answers) expect(s.answers.length, `${s.id} answers must match questions`).toBe(s.questions.length)
+    }
+    const categories = new Set(speakingPrompts.map((s) => s.category).filter(Boolean))
+    for (const c of ['person', 'place', 'object', 'event', 'experience']) expect(categories.has(c as never), c).toBe(true)
+    for (const t of speakingTests) {
+      let p1 = 0
+      for (const { id, count } of t.part1) {
+        const topic = getSpeaking(id)
+        expect(topic?.part, `${t.id} → ${id}`).toBe(1)
+        expect(count, `${t.id} → ${id} count`).toBeLessThanOrEqual(topic!.questions.length)
+        p1 += count
+      }
+      expect(p1, `${t.id} Part 1 questions`).toBeGreaterThanOrEqual(5)
+      expect(p1, `${t.id} Part 1 questions`).toBeLessThanOrEqual(7)
+      expect(getSpeaking(t.part2)?.part, t.id).toBe(2)
+      expect(getSpeaking(t.part3)?.part, t.id).toBe(3)
+    }
   })
 })

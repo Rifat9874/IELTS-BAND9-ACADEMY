@@ -39,6 +39,7 @@ export function expectedAnswer(q: Question): string {
       return q.answer ? 'True' : 'False'
     case 'tfng':
     case 'ynng':
+    case 'pick':
       return q.answer
     case 'fill':
     case 'short':
@@ -81,6 +82,9 @@ export function scoreQuestion(q: Question, a: AnswerValue): QuestionResult {
       case 'tfng':
       case 'ynng':
         score = typeof a === 'string' && a.toUpperCase() === q.answer ? 1 : 0
+        break
+      case 'pick':
+        score = a === q.answer ? 1 : 0
         break
       case 'fill':
       case 'short': {

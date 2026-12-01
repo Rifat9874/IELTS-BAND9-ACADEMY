@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { CheckCircle2, Download, Eye, Mic, Square, Trash2 } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Download, Eye, EyeOff, Mic, Square, Trash2 } from 'lucide-react'
 import { Container } from '@/components/layout/AppShell'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Notice } from '@/components/common/Notice'
@@ -10,7 +10,10 @@ import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/form'
 import { Segmented } from '@/components/ui/segmented'
 import { useI18n } from '@/i18n'
-import { speakingPrompts } from '@/content'
+import { speakingPrompts, speakingTests } from '@/content'
+import { ExamFormat } from '@/components/common/ExamFormat'
+import { TestCard } from '@/features/tests/TestShared'
+import type { TranslationKey } from '@/i18n'
 import type { SpeakingPrompt } from '@/content/schema'
 import { useRecorder } from '@/hooks/useRecorder'
 import { useTimer } from '@/hooks/useTimer'
@@ -42,6 +45,16 @@ export function Speaking() {
   return (
     <Container>
       <PageHeader title={t('speak.title')} subtitle={t('speak.subtitle')} crumbs={[{ label: t('nav.speaking') }]} />
+      <ExamFormat skill="speaking" className="mb-8" />
+      <h2 className="text-2xl font-semibold">{t('tests.fullTests')}</h2>
+      <p className="mt-1 mb-4 text-muted-foreground">{t('tests.fullTestsDesc')}</p>
+      <ul className="mb-10 grid gap-4 md:grid-cols-2">
+        {speakingTests.map((test) => (
+          <TestCard key={test.id} skill="speaking" id={test.id} title={test.title} description={test.description} minutes={14} />
+        ))}
+      </ul>
+      <h2 className="text-2xl font-semibold">{t('speak.sampleAnswers')}</h2>
+      <Notice className="mt-2 mb-4">{t('speak.originalNote')}</Notice>
       <Segmented
         label={t('speak.title')}
         value={part}
@@ -62,24 +75,34 @@ export function Speaking() {
                   className={cn('flex w-full items-center gap-2 rounded-[var(--radius-control)] border px-3 py-2.5 text-left', selected?.id === p.id ? 'border-secondary bg-success-soft font-medium' : 'border-border bg-surface hover:bg-surface-2')}
                 >
                   <span className="flex-1">{p.topic}</span>
+                  {p.category && <Badge variant="outline">{t(`speak.cat.${p.category}` as TranslationKey)}</Badge>}
                   {practised.includes(p.id) && <CheckCircle2 className="size-4 text-success" aria-label={t('speak.practiced')} />}
                 </button>
               </li>
             ))}
           </ul>
         </nav>
-        {selected && <PromptPanel key={selected.id} prompt={selected} practised={practised.includes(selected.id)} onPractised={() => markPractised(selected.id)} />}
+        {selected && (
+          <PromptPanel
+            key={selected.id}
+            prompt={selected}
+            practised={practised.includes(selected.id)}
+            onPractised={() => markPractised(selected.id)}
+            onFollowUp={(id) => { setPart('3'); setSelectedId(id); setParams({ prompt: id }, { replace: true }); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+          />
+        )}
       </div>
     </Container>
   )
 }
 
-function PromptPanel({ prompt, practised, onPractised }: { prompt: SpeakingPrompt; practised: boolean; onPractised: () => void }) {
+function PromptPanel({ prompt, practised, onPractised, onFollowUp }: { prompt: SpeakingPrompt; practised: boolean; onPractised: () => void; onFollowUp: (id: string) => void }) {
   const { t, l, lang } = useI18n()
   const rec = useRecorder()
   const [phase, setPhase] = useState<'idle' | 'prep' | 'talk' | 'done'>('idle')
   const [notes, setNotes] = useState('')
   const [showExample, setShowExample] = useState(false)
+  const [openAnswers, setOpenAnswers] = useState<number[]>([])
   const [checks, setChecks] = useState<number[]>([])
   const prep = useTimer({ limitSec: 60, onExpire: () => setPhase('talk') })
   const talk = useTimer({ limitSec: 120, onExpire: () => { rec.stop(); setPhase('done') } })
@@ -100,6 +123,7 @@ function PromptPanel({ prompt, practised, onPractised }: { prompt: SpeakingPromp
       <section className="rounded-[var(--radius-panel)] border border-border bg-surface p-6" lang="en">
         <div className="mb-3 flex items-center gap-2">
           <Badge variant="outline">Part {prompt.part}</Badge>
+          {prompt.category && <Badge variant="primary">{t(`speak.cat.${prompt.category}` as TranslationKey)}</Badge>}
           <h2 className="text-xl font-semibold">{prompt.topic}</h2>
         </div>
         {prompt.cueCard ? (
@@ -112,9 +136,33 @@ function PromptPanel({ prompt, practised, onPractised }: { prompt: SpeakingPromp
             <p className="mt-2">{prompt.cueCard.closing}</p>
           </div>
         ) : (
-          <ol className="flex list-decimal flex-col gap-2 pl-5 text-[1.05rem]">
-            {prompt.questions.map((q) => <li key={q}>{q}</li>)}
-          </ol>
+          <>
+            <p className="mb-3 text-sm text-muted-foreground" lang={lang}>{t(prompt.part === 1 ? 'st.shortAnswer' : 'st.longAnswer')}</p>
+            <ol className="flex list-decimal flex-col gap-3 pl-5 text-[1.05rem]">
+              {prompt.questions.map((q, i) => {
+                const answer = prompt.answers?.[i]
+                const open = openAnswers.includes(i)
+                return (
+                  <li key={q}>
+                    <span>{q}</span>
+                    {answer && (
+                      <>
+                        <Button variant="link" size="sm" className="ml-1 h-auto p-0 align-baseline" onClick={() => setOpenAnswers(open ? openAnswers.filter((x) => x !== i) : [...openAnswers, i])} aria-expanded={open}>
+                          {open ? <EyeOff /> : <Eye />} <span lang={lang}>{open ? t('st.hideSample') : t('st.showSample')}</span>
+                        </Button>
+                        {open && <blockquote className="mt-2 border-l-4 border-secondary pl-4 text-[0.98rem] italic">{answer}</blockquote>}
+                      </>
+                    )}
+                  </li>
+                )
+              })}
+            </ol>
+          </>
+        )}
+        {prompt.followUp && (
+          <Button variant="outline" size="sm" className="mt-4" onClick={() => onFollowUp(prompt.followUp as string)}>
+            <span lang={lang}>{t('speak.followUp')}</span> <ArrowRight />
+          </Button>
         )}
       </section>
 

@@ -1,12 +1,43 @@
 import type { SpeakingPrompt } from './schema'
 
-/** Original speaking prompts written in the style of the three-part IELTS Speaking test. */
+/**
+ * Original speaking prompts in the style of the three-part IELTS Speaking test.
+ * Topics follow themes that come up again and again in the real test (name, hometown, work/study,
+ * photographs; a person, place, object, event or experience), but the wording is our own.
+ * Sample answers draw on everyday Bangladeshi life and show one good way to answer — there is no single correct answer.
+ */
 export const speakingPrompts: SpeakingPrompt[] = [
+  // ───────────── Part 1 · Introduction and interview ─────────────
+  {
+    id: 'sp1-name',
+    part: 1,
+    topic: 'Your name',
+    questions: ['What is your full name?', 'Does your name have a special meaning?', 'Who chose your name?', 'Is your name common in your country?', 'Would you like to change your name?'],
+    answers: [
+      'My full name is Tanvir Ahmed Chowdhury, but everyone just calls me Tanvir. Chowdhury is our family name, which I share with my father and my grandfather.',
+      "Yes, it does. Tanvir comes from Arabic and means something like 'enlightened' or 'full of light'. My mother likes to remind me of that whenever I get a bad mark in an exam!",
+      'It was my grandfather. In our family the eldest person usually chooses the baby\'s name, and he picked Tanvir because it was the name of a teacher he admired when he was young.',
+      'Fairly common, yes. In my class at school there were actually three Tanvirs, so the teacher used our surnames to tell us apart, which was quite confusing at first.',
+      "Not really. I've had it all my life, so it feels like part of my identity. Also, changing it would mean updating my passport and all my certificates, which sounds like a nightmare.",
+    ],
+    tips: [
+      { en: 'Part 1 is a warm-up. Answer in 2–3 sentences: a direct answer, then a reason or a small personal detail.', bn: 'Part 1 হলো warm-up। ২–৩ বাক্যে উত্তর দিন: সরাসরি উত্তর, তারপর একটি কারণ বা ছোট ব্যক্তিগত তথ্য।' },
+      { en: 'There is no wrong answer. The examiner rates how fluently and naturally you speak, not your facts.', bn: 'ভুল উত্তর বলে কিছু নেই। পরীক্ষক তথ্য নয়, আপনি কতটা সাবলীল ও স্বাভাবিকভাবে বলেন তা মূল্যায়ন করেন।' },
+    ],
+  },
   {
     id: 'sp1-hometown',
     part: 1,
     topic: 'Hometown',
-    questions: ['Where is your hometown?', 'What do you like most about it?', 'Has it changed much since you were a child?', 'Would you like to live there in the future?'],
+    questions: ['Where is your hometown?', 'What do you like most about it?', 'Has it changed much since you were a child?', 'Is it a good place for young people?', 'What is public transport like there?', 'Would you like to live there in the future?'],
+    answers: [
+      "I'm from Bogura, a medium-sized city in the north of Bangladesh, about five hours by bus from Dhaka. People call it the gateway to the north.",
+      'Definitely the food. Bogura is famous for its sweet yoghurt, called doi, and whenever relatives visit, they always take a few clay pots of it home with them.',
+      'Yes, quite a lot. When I was a child there were hardly any tall buildings, but now there are shopping centres and apartment blocks everywhere, and the roads are much busier.',
+      "It's getting better. There are more colleges and cafés than before, but young people who want jobs in IT or finance usually have to move to Dhaka, which is a bit of a shame.",
+      "Most people get around by rickshaw or auto-rickshaw, which is cheap and handy for short trips. There isn't a proper bus network inside the city, though, so traffic jams are common at rush hour.",
+      "Maybe later in life. For now I'd like to work in a bigger city to gain experience, but I can imagine moving back when I have a family, because life there is calmer and my parents live there.",
+    ],
     tips: [
       { en: 'Answer directly, then add one reason or example (2–3 sentences).', bn: 'সরাসরি উত্তর দিন, তারপর একটি কারণ বা উদাহরণ যোগ করুন (২–৩ বাক্য)।' },
       { en: 'Use the past simple and present perfect when talking about change.', bn: 'পরিবর্তনের কথা বলতে past simple ও present perfect ব্যবহার করুন।' },
@@ -17,27 +48,70 @@ export const speakingPrompts: SpeakingPrompt[] = [
     id: 'sp1-study-work',
     part: 1,
     topic: 'Work or studies',
-    questions: ['Do you work or are you a student?', 'Why did you choose that subject or job?', 'What is the most difficult part of it?', 'What would you like to do in the future?'],
+    questions: ['Do you work or are you a student?', 'Why did you choose that subject?', 'What is the most difficult part of your studies?', 'What do you enjoy most about it?', 'Do you prefer studying alone or with other people?', 'What would you like to do after you finish?'],
+    answers: [
+      "I'm a student. I'm in my third year at university, studying computer science at a public university in Dhaka.",
+      "I've always enjoyed solving puzzles, and when I built a simple website for my uncle's shop in Class 10, I realised I wanted to do this professionally.",
+      'Probably the mathematics. Subjects like algorithms need a lot of abstract thinking, and I sometimes have to read the same chapter three or four times before it makes sense.',
+      'I love the moment when a program finally works after hours of fixing errors. It\'s a small thing, but it gives me a real sense of achievement.',
+      'It depends on the task. For learning theory I prefer to study alone in the library, but for projects I like working in a group, because we share ideas and catch each other\'s mistakes.',
+      "I'm hoping to get a job as a software developer, ideally at a company that builds educational apps, and maybe do a master's degree abroad in a few years.",
+    ],
     tips: [{ en: 'Avoid one-word answers. Explain "why" naturally.', bn: 'এক শব্দে উত্তর দেবেন না। স্বাভাবিকভাবে "কেন" ব্যাখ্যা করুন।' }],
+  },
+  {
+    id: 'sp1-photographs',
+    part: 1,
+    topic: 'Photographs',
+    questions: ['Do you like taking photographs?', 'What do you usually take photos of?', 'Do you prefer taking photos with a phone or a camera?', 'Does your family keep old photographs?', 'Have you ever had your photo taken by a professional?', 'Do you like it when other people take photos of you?'],
+    answers: [
+      "Yes, I do, although I'm definitely not a professional. I take photos almost every day, mostly to remember small moments.",
+      'Mostly food and landscapes. Whenever I go to my village, I take pictures of the paddy fields, especially in the evening when the light turns golden.',
+      "A phone, without a doubt. It's always in my pocket, and the cameras on modern phones are good enough for what I need. A proper camera is heavy and expensive.",
+      'Yes, my mother has a big box of printed photos from the 1990s, including her wedding pictures, and we sometimes look through them during Eid when the whole family is at home.',
+      "Yes, for my passport and my university admission, and also at my cousin's wedding, where there was a professional photographer. Honestly, I felt a bit awkward posing.",
+      "Not really. I'm much more comfortable behind the camera than in front of it. In group photos I usually try to stand at the back!",
+    ],
+    tips: [
+      { en: 'This is a classic "familiar topic" set. Add a real detail from your life (a place, a person, a festival) to sound natural.', bn: 'এটি একটি পরিচিত বিষয়। স্বাভাবিক শোনাতে নিজের জীবনের একটি বাস্তব তথ্য (জায়গা, মানুষ, উৎসব) যোগ করুন।' },
+    ],
   },
   {
     id: 'sp1-free-time',
     part: 1,
     topic: 'Free time',
-    questions: ['What do you usually do in your free time?', 'Did you have the same hobbies as a child?', 'Do you prefer spending free time alone or with others?', 'Is there a new hobby you would like to try?'],
+    questions: ['What do you usually do in your free time?', 'Did you have the same hobbies as a child?', 'Do you prefer spending free time alone or with others?', 'Is there a new hobby you would like to try?', 'How much free time do you have on a typical weekday?'],
+    answers: [
+      "I usually play cricket with friends in the evening, or watch football if there's a big match. On rainy days I just read or watch videos.",
+      'Not exactly. As a child I was obsessed with flying kites, especially in winter, but now I hardly ever do it because there\'s no open space near my flat.',
+      'With others, mostly. I spend all day studying on my own, so in my free time I prefer being around people, chatting over tea or playing sports.',
+      "I'd love to learn the guitar. A friend of mine plays beautifully, and I think it would be a great way to relax after a long day.",
+      'Not much, honestly — maybe an hour or two in the evening after classes and travelling. The weekend is when I really get time for myself.',
+    ],
     tips: [{ en: 'Compare past and present: "I used to…, but now I…".', bn: 'অতীত ও বর্তমান তুলনা করুন: "I used to…, but now I…"।' }],
   },
   {
     id: 'sp1-daily-routine',
     part: 1,
     topic: 'Daily routine',
-    questions: ['What does a typical weekday look like for you?', 'Are you a morning person?', 'Is your routine different at the weekend?', 'Would you like to change anything about your routine?'],
+    questions: ['What does a typical weekday look like for you?', 'Are you a morning person?', 'Is your routine different at the weekend?', 'Would you like to change anything about your routine?', 'What is the busiest part of your day?'],
+    answers: [
+      'I usually wake up at around half past six, have breakfast with my family and leave for university by eight. Classes run until about three, and in the evening I study or meet friends.',
+      "Not naturally, no. I'd happily sleep until nine, but my first class starts early, so I've trained myself to get up. A strong cup of tea definitely helps.",
+      "Completely. On Fridays I sleep late, have a long breakfast with my family and often visit relatives in the afternoon. It's the most relaxed day of the week.",
+      "I'd like to stop using my phone right before bed. I often lose an hour scrolling, and then I feel tired the next morning.",
+      'Probably the morning journey. The buses are packed and the traffic is unpredictable, so I listen to podcasts to make it less stressful.',
+    ],
     tips: [{ en: 'Use frequency adverbs: usually, often, rarely.', bn: 'কতবার বোঝাতে adverb ব্যবহার করুন: usually, often, rarely।' }],
   },
+
+  // ───────────── Part 2 · Long turn (cue card) ─────────────
   {
     id: 'sp2-teacher',
     part: 2,
     topic: 'A person',
+    category: 'person',
+    followUp: 'sp3-education',
     questions: ['Describe a teacher who has influenced you.'],
     cueCard: {
       title: 'Describe a teacher who has influenced you.',
@@ -48,12 +122,14 @@ export const speakingPrompts: SpeakingPrompt[] = [
       { en: 'Use your 1 minute to write key words for each bullet, not full sentences.', bn: '১ মিনিটে প্রতিটি পয়েন্টের জন্য মূল শব্দ লিখুন, পূর্ণ বাক্য নয়।' },
       { en: 'Keep talking for up to 2 minutes; the last bullet ("explain…") gives you the most to say.', bn: '২ মিনিট পর্যন্ত কথা চালিয়ে যান; শেষ পয়েন্টটি ("explain…") থেকে সবচেয়ে বেশি বলার সুযোগ পাবেন।' },
     ],
-    example: "I'd like to talk about Mrs Ferdousi, who taught me English when I was in class nine. She was quite strict, but in a fair way — she always explained why we had made a mistake rather than just marking it wrong. What I remember most is that she made us keep a small notebook of new words… The biggest influence she had was on my confidence. Before her classes, I was afraid of speaking English in public, but she encouraged us to give one-minute talks every Friday, and gradually I stopped worrying about mistakes.",
+    example: "I'd like to talk about Mrs Ferdousi, who taught me English when I was in Class 9. She was quite strict, but in a fair way — she always explained why we had made a mistake rather than just marking it wrong. What I remember most is that she made us keep a small notebook of new words, and every Saturday she would test us on ten of them. At the time we complained, but that notebook is the reason my vocabulary grew so quickly. The biggest influence she had was on my confidence. Before her classes, I was terrified of speaking English in front of people, but she made us give one-minute talks every Friday. The first time, my hands were shaking and I forgot half of what I wanted to say. She didn't criticise me; she just said, 'Next week, one more sentence.' Gradually I stopped worrying about mistakes. In fact, I think the reason I'm preparing for IELTS today is partly because she showed me that English was something I could actually be good at.",
   },
   {
     id: 'sp2-place',
     part: 2,
     topic: 'A place',
+    category: 'place',
+    followUp: 'sp3-tourism',
     questions: ['Describe a place you would like to visit in the future.'],
     cueCard: {
       title: 'Describe a place you would like to visit in the future.',
@@ -61,11 +137,64 @@ export const speakingPrompts: SpeakingPrompt[] = [
       closing: 'and explain why you would like to visit this place.',
     },
     tips: [{ en: 'Use "would" and "I\'m hoping to…" for future plans and wishes.', bn: 'ভবিষ্যৎ পরিকল্পনা ও ইচ্ছার জন্য "would" ও "I\'m hoping to…" ব্যবহার করুন।' }],
+    example: "The place I'd love to visit is Sajek Valley, which is high up in the hills of Rangamati, in the south-east of Bangladesh. I first heard about it from a university friend who went there last winter. He posted photos of clouds floating below the hilltop at sunrise, and honestly, it looked unreal — more like a painting than a real place. Since then I've watched quite a few travel videos about it. If I go, I'd like to stay in one of the small wooden cottages run by local families, wake up very early to watch the sunrise from the highest point, and try the bamboo chicken that the area is known for. I'd also like to walk to some of the villages nearby. The main reason I want to go is that I've spent almost my whole life in crowded cities, surrounded by traffic and noise, and I'd love to experience somewhere quiet and green for a few days. It would also be a chance to learn about the indigenous communities who live in the hills, whose culture and language are quite different from mine. I'm hoping to go with friends after my exams are finished.",
+  },
+  {
+    id: 'sp2-object',
+    part: 2,
+    topic: 'An object',
+    category: 'object',
+    followUp: 'sp3-possessions',
+    questions: ['Describe something you own that is very important to you.'],
+    cueCard: {
+      title: 'Describe something you own that is very important to you.',
+      points: ['what it is', 'how you got it', 'how long you have had it'],
+      closing: 'and explain why it is important to you.',
+    },
+    tips: [
+      { en: 'Describe the object physically first (size, colour, material), then move to the story and feelings.', bn: 'প্রথমে জিনিসটির বর্ণনা দিন (আকার, রং, উপাদান), তারপর গল্প ও অনুভূতিতে যান।' },
+      { en: 'Objects with a story (a gift, something inherited) are easier to talk about for 2 minutes than expensive gadgets.', bn: 'গল্প আছে এমন জিনিস (উপহার, উত্তরাধিকার) নিয়ে ২ মিনিট বলা দামি গ্যাজেটের চেয়ে সহজ।' },
+    ],
+    example: "I'm going to talk about an old wristwatch that belonged to my grandfather. It's a simple, silver watch with a round white face and a brown leather strap, which I've had to replace twice. It isn't expensive or fashionable at all, and it actually runs about two minutes slow. My grandfather bought it in the 1970s with his first salary as a schoolteacher, and he wore it every single day for over forty years. When he passed away about five years ago, my grandmother gave it to me, because I was the grandchild who used to sit with him in the evenings while he listened to the radio. So I've had it for about five years now. I don't wear it every day, because I'm scared of damaging it, but I always wear it on important days — I wore it to my university admission test, for example, and I'll definitely wear it on my IELTS test day. It's important to me because it reminds me of the values he taught me: being punctual, being honest, and working hard. Whenever I look at it, I feel as if he's still encouraging me.",
+  },
+  {
+    id: 'sp2-event',
+    part: 2,
+    topic: 'An event',
+    category: 'event',
+    followUp: 'sp3-festivals',
+    questions: ['Describe a festival or celebration that you enjoyed.'],
+    cueCard: {
+      title: 'Describe a festival or celebration that you enjoyed.',
+      points: ['what it was', 'when and where it took place', 'who you celebrated it with'],
+      closing: 'and explain why you enjoyed it.',
+    },
+    tips: [{ en: 'Use the senses — what you saw, heard, tasted — to make the description vivid.', bn: 'বর্ণনা জীবন্ত করতে ইন্দ্রিয় ব্যবহার করুন — কী দেখেছেন, শুনেছেন, খেয়েছেন।' }],
+    example: "I'd like to describe Pohela Boishakh, the Bengali New Year, which I celebrated in Dhaka last April. It falls on the fourteenth of April, and it's probably the most colourful day of the year in Bangladesh. I went with three of my university friends. We got up really early, around six, because the celebrations start at sunrise with music under a huge banyan tree in Ramna Park. The girls wore red and white saris and the boys wore panjabis, so everywhere you looked there was red and white. After that we joined the big procession organised by the Fine Arts students, with giant masks of animals and birds made from paper and bamboo. It was incredibly crowded and hot, but the atmosphere was amazing — people were singing, drums were playing, and complete strangers were wishing each other 'Shubho Noboborsho'. For breakfast we had the traditional panta bhat, which is rice soaked in water, with fried hilsa fish and green chillies. I enjoyed it so much because it's a festival for everyone, regardless of religion or background. For one day, the whole city feels united, and it made me feel really proud of our culture.",
+  },
+  {
+    id: 'sp2-experience',
+    part: 2,
+    topic: 'An experience',
+    category: 'experience',
+    followUp: 'sp3-travel',
+    questions: ['Describe a time when you travelled somewhere on your own for the first time.'],
+    cueCard: {
+      title: 'Describe a time when you travelled somewhere on your own for the first time.',
+      points: ['where you went', 'why you travelled alone', 'what happened during the journey'],
+      closing: 'and explain how you felt about the experience.',
+    },
+    tips: [
+      { en: 'Tell it as a story with a beginning, a problem and an ending. Narrative tenses (past simple, past continuous, past perfect) show grammatical range.', bn: 'শুরু, সমস্যা ও শেষসহ গল্পের মতো বলুন। narrative tense (past simple, past continuous, past perfect) ব্যাকরণের বৈচিত্র্য দেখায়।' },
+    ],
+    example: "The first time I travelled alone was about three years ago, when I took the train from Dhaka to Chattogram for a university admission test. My father was supposed to come with me, but he had an urgent problem at work the day before, so I had to go by myself. I was eighteen and, to be honest, quite nervous. I'd booked a seat on the morning train, but I arrived at Kamalapur station late because of a traffic jam, and I had to run along the platform with my bag while the train was already preparing to leave. Luckily a ticket inspector helped me find my carriage. The journey itself took about six hours. At first I just stared at my notes, but after a while an elderly man sitting opposite me started chatting. It turned out he was a retired teacher, and he gave me some really useful advice about staying calm in exams. He even shared his food with me! When I arrived, I found my hotel on my own using a map on my phone. Looking back, I felt a mixture of fear and excitement. It was the first time I realised I could handle problems without my parents, and I came back feeling much more independent.",
   },
   {
     id: 'sp2-skill',
     part: 2,
-    topic: 'An activity',
+    topic: 'A skill',
+    category: 'experience',
+    followUp: 'sp3-technology',
     questions: ['Describe a skill you learned that you think is useful.'],
     cueCard: {
       title: 'Describe a skill you learned that you think is useful.',
@@ -73,11 +202,14 @@ export const speakingPrompts: SpeakingPrompt[] = [
       closing: 'and explain why you think it is useful.',
     },
     tips: [{ en: 'Tell it like a short story: beginning, difficulty, result.', bn: 'ছোট গল্পের মতো বলুন: শুরু, কঠিনতা, ফলাফল।' }],
+    example: "A skill I learned that has turned out to be really useful is cooking. I learned it during my first year at university, when I moved into a shared flat with two other students. Before that, my mother had always cooked for me, and I couldn't even make a cup of tea properly. In the first week we lived on instant noodles, which was cheap but horrible. So I started calling my mother on video and asking her to guide me step by step while I cooked. The first few attempts were disasters — I burnt the rice twice and once added far too much chilli to the dal. But after a couple of months I could make simple dishes like dal, egg curry and vegetable bhaji quite well. Now I cook almost every day. I think it's useful for several reasons: it saves money, because eating out every day is expensive; it's healthier; and it's become a way to relax after studying. It's also made me appreciate how much work my mother did for our family all those years.",
   },
   {
     id: 'sp2-helping',
     part: 2,
-    topic: 'An event',
+    topic: 'Helping someone',
+    category: 'experience',
+    followUp: 'sp3-community',
     questions: ['Describe a time when you helped someone.'],
     cueCard: {
       title: 'Describe a time when you helped someone.',
@@ -85,12 +217,23 @@ export const speakingPrompts: SpeakingPrompt[] = [
       closing: 'and explain how you felt about it.',
     },
     tips: [{ en: 'Use past tenses consistently, and describe feelings with precise adjectives (relieved, proud).', bn: 'ধারাবাহিকভাবে অতীত কাল ব্যবহার করুন, এবং অনুভূতি প্রকাশে নির্দিষ্ট বিশেষণ ব্যবহার করুন (relieved, proud)।' }],
+    example: "I'd like to talk about the time I helped a younger student in my neighbourhood prepare for his SSC exams. His name was Rafi, and he lived two floors below us. His father worked abroad, and his mother couldn't afford a private tutor, so she asked my mother whether I could help him with maths. He had failed his mock exam and was really losing confidence. For about three months, I went to his flat three evenings a week for an hour. I realised quickly that he wasn't lazy — he just had gaps from earlier years, especially in algebra. So we went back to the basics and did lots of short practice questions, and I made him explain his answers to me out loud. When the results came out, he got an A in maths. His mother came upstairs with a box of sweets, and Rafi looked so proud. I felt incredibly happy and, to be honest, a bit relieved, because I had felt responsible. It also made me think that I might enjoy teaching one day.",
   },
+
+  // ───────────── Part 3 · Discussion ─────────────
   {
     id: 'sp3-education',
     part: 3,
     topic: 'Education and teachers',
-    questions: ['What makes a good teacher?', 'Do you think technology will ever replace teachers?', 'How has education in your country changed in recent years?', 'Should schools focus more on practical skills or academic knowledge?'],
+    questions: ['What makes a good teacher?', 'Do you think technology will ever replace teachers?', 'How has education in your country changed in recent years?', 'Should schools focus more on practical skills or academic knowledge?', 'Is it better to study in a large class or a small one?', 'Should teachers be paid more?'],
+    answers: [
+      "I'd say patience is the most important quality, followed by the ability to explain things simply. A teacher can be brilliant at their subject, but if they can't put themselves in the student's position, they won't be effective. The best teachers I've had also noticed when someone was struggling and quietly offered help.",
+      "I don't think technology will completely replace teachers, at least not in the foreseeable future. Online platforms are excellent for delivering information, but a good teacher does much more than that — they motivate students and notice when someone is losing interest. That said, I can imagine teachers' roles shifting, so they become more like guides who help students use digital resources well.",
+      "Quite dramatically. When my parents were at school, learning was mostly memorising textbooks, whereas now there's more focus on creative questions and group work. Technology has also changed things — during the pandemic, almost every school moved online overnight. On the negative side, the pressure of exams and private tuition seems to have increased.",
+      "Ideally, a balance of both. Academic knowledge gives students the foundation to think critically, but many graduates in Bangladesh struggle to find jobs because they lack practical skills like communication, teamwork or basic financial knowledge. So I think schools should keep academic subjects but teach them in a more applied way — through projects, for example.",
+      "Generally, small classes are better, because the teacher can give each student individual attention and spot problems early. In a class of eighty, which is common in many government schools here, shy students simply disappear. However, large lectures can work well at university level, where students are expected to study independently.",
+      "Yes, definitely. Teachers shape the future of the whole country, yet in many places they earn less than people in much less important jobs. If salaries were higher, the profession would attract more talented graduates, and teachers wouldn't need to do private tuition in the evenings just to survive, which often affects the quality of their classroom teaching.",
+    ],
     tips: [
       { en: 'Give an opinion, a reason, and an example; consider the other side.', bn: 'মতামত, কারণ ও উদাহরণ দিন; অন্য দিকটিও বিবেচনা করুন।' },
       { en: 'Speak about society in general, not only about yourself.', bn: 'শুধু নিজের কথা নয়, সমাজ সম্পর্কে সাধারণভাবে বলুন।' },
@@ -101,21 +244,85 @@ export const speakingPrompts: SpeakingPrompt[] = [
     id: 'sp3-tourism',
     part: 3,
     topic: 'Tourism',
-    questions: ['Why do people like to travel to other countries?', 'What are the effects of tourism on local communities?', 'Should governments limit the number of tourists at popular sites?'],
+    questions: ['Why do people like to travel to other countries?', 'What are the effects of tourism on local communities?', 'Should governments limit the number of tourists at popular sites?', 'How can tourists show respect for local culture?', 'Do you think people will travel more or less in the future?'],
+    answers: [
+      "I think there are several reasons. Some people want a break from their routine and simply to relax, while others are curious about different cultures, food and history. Social media plays a big role too — people see beautiful photos of places and want to experience them for themselves.",
+      "It's a mixed picture. On the positive side, tourism creates jobs in hotels, restaurants and transport, and it can encourage people to preserve their traditions. On the other hand, it can push up prices for local people and damage the environment. In Cox's Bazar, for example, the beach is often covered in plastic after busy holiday weekends.",
+      "Yes, I think in some cases they should. If too many people visit a fragile place, such as an ancient temple or a coral island, it could be damaged permanently. Limiting numbers, perhaps through a booking system, would protect the site for future generations, even if it means some people have to wait.",
+      "By learning a little about the place before they go — for example, how to dress appropriately in religious places, or a few words of greeting in the local language. It also means buying from local businesses rather than international chains, and asking before taking photos of people.",
+      "Probably more, at least in countries like Bangladesh, where the middle class is growing and flights are becoming more affordable. However, concerns about climate change may make some people choose to travel less, or to holiday closer to home by train rather than flying.",
+    ],
     tips: [{ en: 'Use linking phrases to extend ideas: "On top of that…", "Having said that…".', bn: 'ভাব বাড়াতে সংযোগ-বাক্যাংশ ব্যবহার করুন: "On top of that…", "Having said that…"।' }],
+  },
+  {
+    id: 'sp3-possessions',
+    part: 3,
+    topic: 'Possessions and shopping',
+    questions: ['Why do people keep things that have sentimental value?', 'Do young people today care less about possessions than older generations?', 'Why do some people buy expensive brands?', 'Is it better to spend money on experiences or on things?', 'How does advertising influence what people buy?', 'Do you think people will own fewer things in the future?'],
+    answers: [
+      "Mainly because objects carry memories. A letter, a piece of jewellery or an old photo can bring back a person or a time in your life much more powerfully than simply thinking about it. In many families here, things are passed down through generations, so keeping them is also a way of respecting your ancestors.",
+      "In some ways, yes. My grandparents valued things like furniture and gold because they were a sign of security. Young people today seem more interested in experiences — travelling, eating out — and in digital things, like subscriptions. Having said that, they do care a lot about their phones and fashion, so I wouldn't say they're less materialistic overall.",
+      "Partly for quality, but mostly, I think, for status. A famous logo tells other people that you're successful. Social media has made this stronger, because people want to look good in photos. Some people also genuinely believe expensive brands last longer, which is sometimes true, but not always.",
+      "Research suggests experiences make people happier in the long run, and I tend to agree. The excitement of a new gadget fades in a few weeks, but memories of a trip with friends can last a lifetime. That said, some things, like a good laptop for work, are investments that improve your life every day, so it depends on the item.",
+      "Enormously, and often without us noticing. Advertisers don't just describe products; they connect them with feelings like happiness or belonging. Online, it's even more powerful because ads are personalised — if you search for running shoes once, you see them everywhere for a week. I think children are especially vulnerable to this.",
+      "Possibly, especially in big cities. Flats are getting smaller, and services like music streaming and ride-sharing mean you don't need to own as much. There's also growing awareness of the environmental cost of buying things we don't need. But in developing countries, many people are only now able to afford basic possessions, so ownership there will probably increase.",
+    ],
+    tips: [{ en: 'Part 3 wants depth: opinion → reason → example → (other side). Aim for 4–6 sentences per answer.', bn: 'Part 3-এ গভীরতা চাই: মত → কারণ → উদাহরণ → (অন্য দিক)। প্রতিটি উত্তরে ৪–৬ বাক্য।' }],
+  },
+  {
+    id: 'sp3-festivals',
+    part: 3,
+    topic: 'Festivals and traditions',
+    questions: ['Why are festivals important to a society?', 'Are traditional festivals losing their meaning?', 'How have celebrations changed compared with your parents\' generation?', 'Should governments spend public money on celebrations?', 'Are international celebrations replacing local ones?'],
+    answers: [
+      "Festivals bring people together and give them a shared identity. In a busy modern life, they're one of the few times when families actually sit down together. They also pass culture on to children — songs, food, clothes and stories that might otherwise be forgotten.",
+      "To some extent. For many people, Eid or Pohela Boishakh has become more about shopping and taking selfies than about the original spirit. But I don't think the meaning has disappeared; it's just changing. Families still gather, and many young people are actually becoming more interested in their cultural roots.",
+      "My parents say celebrations used to be simpler and more community-based — neighbours cooked together and children made their own decorations. Now things are more commercial and organised; people buy ready-made food and book community halls. Technology has also changed things: relatives abroad now join celebrations on video calls.",
+      "Within reason, yes. Public celebrations strengthen national identity and can attract tourists, which benefits the economy. However, the spending should be proportionate. If people lack basic services like clean water or healthcare, spending huge sums on fireworks is hard to justify.",
+      "Not replacing, but they're certainly growing. Things like Valentine's Day and the Western New Year are popular with young people in Bangladesh, mainly through social media and business promotions. But I think local festivals are strong enough to survive, because they are tied to family and religion in a way that international ones aren't.",
+    ],
+    tips: [{ en: 'Compare past and present with "used to", "nowadays", "whereas". This is a common Part 3 pattern.', bn: '"used to", "nowadays", "whereas" দিয়ে অতীত ও বর্তমানের তুলনা করুন। Part 3-এ এটি খুব সাধারণ।' }],
+  },
+  {
+    id: 'sp3-travel',
+    part: 3,
+    topic: 'Travel and independence',
+    questions: ['At what age should young people be allowed to travel alone?', 'What are the benefits of travelling alone?', 'Is travelling more dangerous today than in the past?', 'How has the internet changed the way people plan trips?', 'Should students take a year off to travel before university?'],
+    answers: [
+      "It depends on the child and the journey. A short bus trip within the same city might be fine at fourteen or fifteen, but a long journey to another city probably needs someone of seventeen or eighteen. Parents know their children best, so I think it should be their decision rather than a fixed rule.",
+      "The biggest benefit is independence. When you travel alone, you have to solve problems yourself, like finding your way or dealing with a delay, and that builds confidence. You also tend to meet more people, because you're more open to talking to strangers than when you're in a group.",
+      "In some ways it's actually safer. We have mobile phones, maps and online reviews, so it's much harder to get completely lost. On the other hand, new risks have appeared, such as online scams and identity theft. So I'd say the dangers haven't increased; they've just changed.",
+      "Completely. My parents had to rely on travel agents and paper maps, whereas now you can compare flights, book hotels and read reviews in a few minutes on your phone. The downside is that trips can feel less spontaneous — people sometimes follow the same online recommendations, so popular places get overcrowded.",
+      "It can be very valuable, if it's planned well. Travelling or volunteering for a year can help students mature and decide what they really want to study. However, in countries like Bangladesh, a gap year is quite rare, partly because of the cost and partly because families worry that students will fall behind their classmates.",
+    ],
+    tips: [{ en: 'Use hedging language for balanced opinions: "It depends…", "To some extent…", "On the whole…".', bn: 'ভারসাম্যপূর্ণ মতের জন্য hedging ব্যবহার করুন: "It depends…", "To some extent…", "On the whole…"।' }],
   },
   {
     id: 'sp3-technology',
     part: 3,
     topic: 'Technology and skills',
-    questions: ['Which skills will be most important for young people in the future?', 'Do older people find it hard to learn new technology? Why?', 'Is it better to learn skills online or in person?'],
+    questions: ['Which skills will be most important for young people in the future?', 'Do older people find it hard to learn new technology? Why?', 'Is it better to learn skills online or in person?', 'How has technology changed the way people learn?', 'Should all children learn to code at school?'],
+    answers: [
+      "I think adaptability will be the most important skill, because jobs are changing so fast. Alongside that, digital skills and the ability to communicate clearly — especially in English — will matter a lot. Ironically, as machines do more routine work, human skills like empathy and creativity may become more valuable.",
+      "Many do, but I don't think it's about intelligence. Older people didn't grow up with smartphones, so the logic of apps doesn't feel natural to them, and they may be afraid of making a mistake, like sending money to the wrong person. With patient help, though, my grandmother learned to video-call relatives abroad in about a week.",
+      "It depends on the skill. Theoretical knowledge, like programming or a language's grammar, can be learned very effectively online, and it's cheaper and more flexible. But practical skills, such as cooking, driving or playing an instrument, really benefit from a person watching and correcting you.",
+      "Massively. Twenty years ago, if you wanted to learn something, you needed a teacher or a library. Now there are free videos on almost every topic. The challenge has shifted from finding information to concentrating, because the same device that teaches you is also full of distractions.",
+      "I think all children should learn the basics, because coding teaches logical thinking and problem-solving, which are useful in any job. But not everyone needs to become a programmer, so after the basics, it should be optional, like other specialised subjects.",
+    ],
     tips: [{ en: 'Speculate with "It\'s likely that…", "I suspect…", "There\'s a good chance…".', bn: 'অনুমান প্রকাশে "It\'s likely that…", "I suspect…", "There\'s a good chance…" ব্যবহার করুন।' }],
   },
   {
     id: 'sp3-community',
     part: 3,
     topic: 'Community and helping others',
-    questions: ['Do people help their neighbours less than in the past?', 'Should volunteering be compulsory for students?', 'Who has more responsibility for helping the poor: governments or individuals?'],
+    questions: ['Do people help their neighbours less than in the past?', 'Should volunteering be compulsory for students?', 'Who has more responsibility for helping the poor: governments or individuals?', 'Why do some people choose to volunteer?', 'How can cities encourage neighbours to get to know each other?'],
+    answers: [
+      "In cities, I think they do. People live in large apartment buildings and often don't even know their neighbours' names, partly because everyone is so busy. In villages, though, community ties are still strong — when someone is ill, neighbours bring food without being asked.",
+      "I'm not sure it should be compulsory, because forced volunteering can lose its meaning. But schools could strongly encourage it, for example by giving credit for community projects. Many students would discover they enjoy it once they try.",
+      "Both, but governments have the main responsibility, because only they have the resources to provide healthcare, education and social support on a large scale. Individuals and charities play an important role in filling the gaps, especially in emergencies like floods, when they can often act faster.",
+      "Some do it because they feel a moral or religious duty to help others. Others want to gain experience for their careers or meet new people. And many people simply say it makes them feel good — there's research showing that helping others actually improves our own wellbeing.",
+      "By creating shared spaces, like parks, community gardens and playgrounds, where people meet naturally. Local events, such as street fairs or sports days, also help. Even small things, like apartment buildings having a common room, can make a big difference.",
+    ],
     tips: [{ en: 'Compare past and present, and balance both sides before concluding.', bn: 'অতীত ও বর্তমান তুলনা করুন, এবং সিদ্ধান্তের আগে দুই দিকই বিবেচনা করুন।' }],
   },
 ]

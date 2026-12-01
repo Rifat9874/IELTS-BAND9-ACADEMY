@@ -7,7 +7,9 @@ import { BookmarkButton } from '@/components/common/BookmarkButton'
 import { TimerDisplay } from '@/components/common/TimerDisplay'
 import { Badge } from '@/components/ui/badge'
 import { useI18n } from '@/i18n'
-import { allQuestionsOf, getReading, readingPassages } from '@/content'
+import { allQuestionsOf, getReading, readingPassages, readingTests } from '@/content'
+import { ExamFormat } from '@/components/common/ExamFormat'
+import { TestCard } from '@/features/tests/TestShared'
 import { ReadingExerciseView } from '@/features/reading/ReadingExerciseView'
 import { db } from '@/lib/db'
 import { useTimer } from '@/hooks/useTimer'
@@ -25,6 +27,16 @@ export function ReadingList() {
   return (
     <Container className="max-w-5xl">
       <PageHeader title={t('read.title')} subtitle={t('read.subtitle')} crumbs={[{ label: t('nav.reading') }]} />
+      <ExamFormat skill="reading" className="mb-8" />
+      <h2 className="text-2xl font-semibold">{t('tests.fullTests')}</h2>
+      <p className="mt-1 mb-4 text-muted-foreground">{t('tests.fullTestsDesc')}</p>
+      <ul className="mb-10 grid gap-4 md:grid-cols-2">
+        {readingTests.map((test) => (
+          <TestCard key={test.id} skill="reading" id={test.id} title={test.title} description={test.description} minutes={60} best={best?.get(test.id)} />
+        ))}
+      </ul>
+      <h2 className="text-2xl font-semibold">{t('tests.drills')}</h2>
+      <p className="mt-1 mb-4 text-muted-foreground">{t('tests.drillsDesc')}</p>
       <ul className="grid gap-4 md:grid-cols-2">
         {readingPassages.map((p) => (
           <li key={p.id}>
