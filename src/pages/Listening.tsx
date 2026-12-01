@@ -7,7 +7,9 @@ import { BookmarkButton } from '@/components/common/BookmarkButton'
 import { Notice } from '@/components/common/Notice'
 import { Badge } from '@/components/ui/badge'
 import { useI18n } from '@/i18n'
-import { allQuestionsOf, getListening, listeningExercises } from '@/content'
+import { allQuestionsOf, getListening, listeningExercises, listeningTests } from '@/content'
+import { ExamFormat } from '@/components/common/ExamFormat'
+import { TestCard } from '@/features/tests/TestShared'
 import { ListeningExerciseView } from '@/features/listening/ListeningExerciseView'
 import { db } from '@/lib/db'
 import { useRecentView } from '@/hooks/useRecentView'
@@ -25,6 +27,16 @@ export function ListeningList() {
     <Container className="max-w-5xl">
       <PageHeader title={t('listen.title')} subtitle={t('listen.subtitle')} crumbs={[{ label: t('nav.listening') }]} />
       <Notice className="mb-6">{t('listen.synthNote')}</Notice>
+      <ExamFormat skill="listening" className="mb-8" />
+      <h2 className="text-2xl font-semibold">{t('tests.fullTests')}</h2>
+      <p className="mt-1 mb-4 text-muted-foreground">{t('tests.fullTestsDesc')}</p>
+      <ul className="mb-10 grid gap-4 md:grid-cols-2">
+        {listeningTests.map((test) => (
+          <TestCard key={test.id} skill="listening" id={test.id} title={test.title} description={test.description} minutes={30} best={best?.get(test.id)} />
+        ))}
+      </ul>
+      <h2 className="text-2xl font-semibold">{t('tests.drills')}</h2>
+      <p className="mt-1 mb-4 text-muted-foreground">{t('tests.drillsDesc')}</p>
       <ul className="grid gap-4 md:grid-cols-2">
         {listeningExercises.map((ex) => (
           <li key={ex.id}>
@@ -32,6 +44,7 @@ export function ListeningList() {
               <div className="flex items-center gap-2">
                 <Headphones className="size-5 text-secondary" aria-hidden />
                 <Badge variant="outline">{t('listen.part', { n: ex.part })}</Badge>
+                {ex.format && <Badge variant="outline">{t(`lt.format.${ex.format}`)}</Badge>}
                 <Badge variant="outline">{ex.level}</Badge>
                 {best?.has(ex.id) && <Badge variant="success">{t('common.accuracy')}: {n(Math.round(best.get(ex.id) ?? 0))}%</Badge>}
               </div>

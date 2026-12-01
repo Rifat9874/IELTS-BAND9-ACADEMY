@@ -12,6 +12,8 @@ export interface QuizGroup {
   title?: string
   instruction?: Localized
   questions: Question[]
+  /** Multi-part tests: which part/passage this group belongs to (see `section`). */
+  section?: number
 }
 
 interface Props {
@@ -29,6 +31,12 @@ interface Props {
   savedNote?: string
   footer?: ReactNode
   className?: string
+  /** When set, only groups with this `section` are shown. Answers in other sections are kept. */
+  section?: number
+  /** Called when the navigator jumps to a question in another section. */
+  onSectionChange?: (section: number) => void
+  /** Extra content under the score (e.g. an estimated band). */
+  renderResult?: (score: QuizScore) => ReactNode
 }
 
 function initialAnswers(questions: Question[], key?: string): Record<string, AnswerValue> {
@@ -48,7 +56,7 @@ function initialAnswers(questions: Question[], key?: string): Record<string, Ans
   return base
 }
 
-export function QuizRunner({ groups, onScored, autosaveKey, showHints, showNavigator, allowRetry = true, submitSignal, onSubmittedChange, savedNote, footer, className }: Props) {
+export function QuizRunner({ groups, onScored, autosaveKey, showHints, showNavigator, allowRetry = true, submitSignal, onSubmittedChange, savedNote, footer, className, section, onSectionChange, renderResult }: Props) {
   const { t, n } = useI18n()
   const questions = useMemo(() => groups.flatMap((g) => g.questions), [groups])
   const [answers, setAnswers] = useState<Record<string, AnswerValue>>(() => initialAnswers(questions, autosaveKey))
@@ -101,6 +109,11 @@ export function QuizRunner({ groups, onScored, autosaveKey, showHints, showNavig
   }
 
   const resultsById = useMemo(() => new Map(score?.results.map((r) => [r.questionId, r]) ?? []), [score])
+  const sectionOf = useMemo(() => {
+    const m = new Map<string, number | undefined>()
+    for (const g of groups) for (const q of g.questions) m.set(q.id, g.section)
+    return m
+  }, [groups])
   let counter = 0
 
   return (
@@ -115,9 +128,14 @@ export function QuizRunner({ groups, onScored, autosaveKey, showHints, showNavig
                 key={q.id}
                 type="button"
                 onClick={() => {
-                  const el = document.getElementById(`question-${q.id}`)
-                  el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  el?.querySelector<HTMLElement>('input, select, textarea, button')?.focus({ preventScroll: true })
+                  const target = sectionOf.get(q.id)
+                  const switching = section !== undefined && target !== undefined && target !== section
+                  if (switching) onSectionChange?.(target)
+                  window.setTimeout(() => {
+                    const el = document.getElementById(`question-${q.id}`)
+                    el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    el?.querySelector<HTMLElement>('input, select, textarea, button')?.focus({ preventScroll: true })
+                  }, switching ? 60 : 0)
                 }}
                 className={cn(
                   'size-9 rounded-[8px] border text-sm font-medium tabular-nums',
@@ -133,7 +151,7 @@ export function QuizRunner({ groups, onScored, autosaveKey, showHints, showNavig
       )}
 
       {groups.map((g, gi) => (
-        <section key={gi} className="flex flex-col gap-6">
+        <section key={gi} className={cn('flex flex-col gap-6', section !== undefined && g.section !== undefined && g.section !== section && 'hidden')}>
           {(g.title || g.instruction) && (
             <header className="border-b border-border pb-2">
               {g.title && <h3 className="text-lg font-semibold">{g.title}</h3>}
@@ -178,6 +196,7 @@ export function QuizRunner({ groups, onScored, autosaveKey, showHints, showNavig
             {t('quiz.result', { points: score.points, total: score.total, percent: score.percent })}
           </p>
           <p className="mt-1 text-muted-foreground">{score.percent >= 85 ? t('quiz.excellent') : score.percent >= 60 ? t('quiz.good') : t('quiz.keepGoing')}</p>
+          {renderResult?.(score)}
           {savedNote && <p className="mt-2 text-sm text-muted-foreground">{savedNote}</p>}
           <div className="mt-4 flex flex-wrap gap-2">
             {allowRetry && (

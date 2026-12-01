@@ -59,6 +59,13 @@ From 2010 onwards, Country B narrowed the gap with Country A, reaching 83% in 20
       { en: 'Body 2: work and exercise.', bn: 'মূল অনুচ্ছেদ ২: কাজ ও ব্যায়াম।' },
     ],
     usefulLanguage: ['more than doubled', 'remained the most time-consuming', 'a slight decrease', 'by contrast', 'rose modestly'],
+    modelAnswer: `The bar chart compares the average number of hours per week that university students in one country spent on four activities in 2015 and 2025.
+
+Overall, the most noticeable change was the sharp rise in time spent on social media, which more than doubled. Independent study remained the most time-consuming activity in both years, although it decreased slightly, while exercise took up the least time throughout.
+
+In 2015, students devoted 18 hours a week to independent study, three times as much as the 6 hours they spent on social media. By 2025, however, study time had fallen to 15 hours, whereas social media use had risen dramatically to 14 hours, leaving a gap of just one hour between the two.
+
+As for the other activities, the time spent in part-time work grew modestly from 8 to 10 hours per week. Exercise, by contrast, was the least popular activity in both years, falling from 4 hours to only 3 hours over the decade.`,
   },
   {
     id: 'w1-city-waste',
@@ -80,6 +87,15 @@ From 2010 onwards, Country B narrowed the gap with Country A, reaching 83% in 20
       { en: 'Body: group similar shares (paper/plastic; glass/metal).', bn: 'মূল অনুচ্ছেদ: কাছাকাছি অংশগুলো একসঙ্গে লিখুন (কাগজ/প্লাস্টিক; কাচ/ধাতু)।' },
     ],
     usefulLanguage: ['accounted for', 'the largest proportion', 'just over two-fifths', 'a similar share', 'a mere 5%'],
+    modelAnswer: `The pie chart illustrates the proportion of different types of household waste collected in a city in 2025.
+
+Overall, food waste made up by far the largest share of household rubbish, while glass and metal together accounted for only a small fraction of the total.
+
+Food waste was the dominant category, representing 42% of all household waste, which is more than twice the figure for any other single type. Paper and plastic came next, with similar shares of 18% and 16% respectively. Together, these three categories accounted for more than three-quarters of all the waste collected.
+
+At the other end of the scale, glass and metal made up just 6% and 5% of the total, so their combined share was smaller than that of paper alone. The remaining 13% consisted of other materials, a figure slightly lower than the proportion of plastic.
+
+In short, the city's household waste was dominated by food, with recyclable materials such as glass and metal forming only a minor part.`,
   },
   {
     id: 'w1-museum-visitors',
@@ -209,5 +225,49 @@ In conclusion, I agree that no capable student should be excluded from universit
       { en: 'Body 2: positive or negative, with justification.', bn: 'মূল অনুচ্ছেদ ২: ইতিবাচক না নেতিবাচক, যুক্তিসহ।' },
     ],
     usefulLanguage: ['financial independence', 'a growing trend', 'loneliness', 'personal freedom', 'a double-edged sword'],
+  },
+  {
+    id: 'w2-social-media-children',
+    task: 2,
+    kind: 'agree-disagree',
+    prompt: 'Some people think that children under the age of 16 should not be allowed to use social media. To what extent do you agree or disagree?',
+    minutes: 40,
+    minWords: 250,
+    plan: [
+      { en: 'Introduction: paraphrase the statement and give a clear position (e.g. disagree with a complete ban).', bn: 'ভূমিকা: বিবৃতিটি paraphrase করুন এবং স্পষ্ট অবস্থান দিন (যেমন সম্পূর্ণ নিষেধাজ্ঞার সঙ্গে দ্বিমত)।' },
+      { en: 'Argument 1: the real risks — addictive design, lost sleep, cyberbullying. Add a real-life example.', bn: 'যুক্তি ১: বাস্তব ঝুঁকি — আসক্তিকর নকশা, ঘুম কমে যাওয়া, সাইবার বুলিং। বাস্তব জীবনের উদাহরণ দিন।' },
+      { en: 'Argument 2: why a ban is the wrong answer — family contact, learning, bans are hard to enforce.', bn: 'যুক্তি ২: নিষেধাজ্ঞা কেন সঠিক সমাধান নয় — পরিবারের সঙ্গে যোগাযোগ, শেখা, নিষেধাজ্ঞা কার্যকর করা কঠিন।' },
+      { en: 'Conclusion: restate your position and suggest a better solution.', bn: 'উপসংহার: অবস্থান পুনরায় বলুন এবং ভালো সমাধান প্রস্তাব করুন।' },
+    ],
+    usefulLanguage: ['an outright ban', 'vulnerable to', 'self-esteem', 'difficult to enforce', 'age-appropriate settings', 'neither practical nor desirable'],
+    modelAnswer: `Social media has become part of daily life for millions of teenagers, and some people argue that it should be banned for anyone under sixteen. Although I accept that social media can harm young people, I disagree with a complete ban, because careful, supervised use offers real benefits.
+
+On the one hand, there are genuine reasons for concern. Many platforms are designed to keep users scrolling for as long as possible, and children, whose self-control is still developing, are especially vulnerable to this. Excessive use can take time away from sleep, homework and physical activity. In addition, young users may be exposed to cyberbullying or to unrealistic images of beauty and success, which can damage their self-esteem. A younger cousin of mine, for example, became anxious about her appearance after spending hours comparing herself with online influencers.
+
+On the other hand, a ban would remove important opportunities. Social media allows teenagers to stay in touch with friends and relatives, which matters greatly for families separated by migration, as many in Bangladesh are. It also gives students access to educational content, from science channels to language-learning communities, and lets them develop digital skills they will need at work. Moreover, bans are difficult to enforce: children who are determined to go online often lie about their age, and then use these platforms without any adult guidance at all.
+
+In conclusion, while the risks of social media for children are serious, I believe an outright ban is neither practical nor desirable. A better approach is to combine age-appropriate settings, time limits and education about online safety, so that young people learn to use social media wisely rather than secretly.`,
+  },
+  {
+    id: 'w2-free-public-transport',
+    task: 2,
+    kind: 'agree-disagree',
+    prompt: 'Some people believe that public transport in large cities should be free for everyone. To what extent do you agree or disagree?',
+    minutes: 40,
+    minWords: 250,
+    plan: [
+      { en: 'Introduction: paraphrase the topic and state your position (e.g. largely agree).', bn: 'ভূমিকা: বিষয়টি paraphrase করুন এবং অবস্থান বলুন (যেমন অনেকাংশে একমত)।' },
+      { en: 'Argument 1: environment — fewer cars, less congestion, cleaner air (example: traffic in Dhaka).', bn: 'যুক্তি ১: পরিবেশ — কম গাড়ি, কম যানজট, পরিষ্কার বাতাস (উদাহরণ: ঢাকার যানজট)।' },
+      { en: 'Argument 2: fairness — helps low-income workers; answer the cost objection.', bn: 'যুক্তি ২: ন্যায্যতা — নিম্ন আয়ের কর্মীদের সাহায্য; খরচের আপত্তির জবাব দিন।' },
+      { en: 'Conclusion: restate your view with one condition.', bn: 'উপসংহার: একটি শর্তসহ নিজের মত আবার বলুন।' },
+    ],
+    usefulLanguage: ['free of charge', 'outweigh the costs', 'leave their cars at home', 'a large proportion of their wages', 'public investment', 'a worthwhile policy'],
+    modelAnswer: `In many large cities, roads are crowded and the air is polluted, and some people have suggested that buses and trains should be free of charge for all residents. I largely agree with this idea, because the benefits for the environment and for society would outweigh the costs.
+
+The strongest argument for free public transport is that it would persuade more people to leave their cars at home. When travelling by bus costs nothing, it becomes far more attractive than paying for fuel and parking. Fewer cars on the road would mean less congestion and cleaner air, which would improve the health of everyone living in the city. In Dhaka, for instance, a journey of a few kilometres can take more than an hour in traffic, and a free alternative to private cars could make a noticeable difference.
+
+Free travel would also make cities fairer. Low-income workers often spend a large proportion of their wages on transport, and some cannot afford to travel to better-paid jobs in other parts of the city. Removing fares would leave them more money for food, housing and education, and would help elderly people and students to take part in city life. Critics argue that governments cannot afford to lose fare income, but the savings from reduced pollution, fewer road accidents and lower healthcare costs could balance part of this expense, especially if the service were funded through a tax on car use.
+
+In conclusion, although free public transport would require significant public investment, I believe it is a worthwhile policy for large cities. It would reduce traffic and pollution while giving poorer citizens greater opportunities, as long as governments also invest in making the service reliable and comfortable.`,
   },
 ]

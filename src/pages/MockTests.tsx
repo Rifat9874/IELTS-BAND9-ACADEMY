@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { BookOpen, Headphones, PenLine, Timer } from 'lucide-react'
+import { BookOpen, Headphones, Mic, PenLine, Timer } from 'lucide-react'
 import { Container } from '@/components/layout/AppShell'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Notice } from '@/components/common/Notice'
@@ -9,7 +9,7 @@ import { TimerDisplay } from '@/components/common/TimerDisplay'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useI18n } from '@/i18n'
-import { getListening, getMock, getReading, getWriting, mockTests } from '@/content'
+import { getListening, getMock, getReading, getWriting, listeningTests, mockTests, readingTests, speakingTests, writingTests } from '@/content'
 import { db } from '@/lib/db'
 import { useTimer } from '@/hooks/useTimer'
 import { ReadingExerciseView } from '@/features/reading/ReadingExerciseView'
@@ -17,7 +17,14 @@ import { ListeningExerciseView } from '@/features/listening/ListeningExerciseVie
 import { Studio } from './Writing'
 import { NotFound } from './StaticPages'
 
-const ICON = { reading: BookOpen, listening: Headphones, writing: PenLine }
+const ICON = { reading: BookOpen, listening: Headphones, writing: PenLine, speaking: Mic }
+
+const FULL_TESTS = [
+  ...listeningTests.map((x) => ({ ...x, skill: 'listening' as const, minutes: 30 })),
+  ...readingTests.map((x) => ({ ...x, skill: 'reading' as const, minutes: 60 })),
+  ...writingTests.map((x) => ({ ...x, skill: 'writing' as const, minutes: 60 })),
+  ...speakingTests.map((x) => ({ ...x, skill: 'speaking' as const, minutes: 14 })),
+]
 
 export function MockTests() {
   const { t, l, n } = useI18n()
@@ -35,6 +42,28 @@ export function MockTests() {
         <div className="rounded-[var(--radius-control)] bg-surface-2 p-4"><strong>{t('common.practiceMode')}.</strong> <span className="text-muted-foreground">{t('common.practiceModeDesc')}</span></div>
         <div className="rounded-[var(--radius-control)] bg-surface-2 p-4"><strong>{t('common.examMode')}.</strong> <span className="text-muted-foreground">{t('common.examModeDesc')}</span></div>
       </div>
+      <h2 className="mb-4 text-2xl font-semibold">{t('mock.fullTests')}</h2>
+      <ul className="mb-10 grid gap-4 md:grid-cols-2">
+        {FULL_TESTS.map((m) => {
+          const Icon = ICON[m.skill]
+          return (
+            <li key={m.id} className="flex flex-col rounded-[var(--radius-panel)] border-2 border-secondary/40 bg-surface p-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <Icon className="size-5 text-secondary" aria-hidden />
+                <Badge variant="primary">{t('tests.fullTests')}</Badge>
+                <Badge variant="outline"><Timer className="size-3" aria-hidden /> {t('common.minutes', { n: m.minutes })}</Badge>
+              </div>
+              <h3 className="mt-3 text-lg font-semibold">{m.title}</h3>
+              <p className="mt-1 flex-1 text-muted-foreground">{l(m.description)}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button asChild><Link to={`/${m.skill}/test/${m.id}?mode=exam`}>{t('tests.startExam')}</Link></Button>
+                <Button asChild variant="ghost"><Link to={`/${m.skill}/test/${m.id}?mode=practice`}>{t('tests.practice')}</Link></Button>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <h2 className="mb-4 text-2xl font-semibold">{t('mock.miniTests')}</h2>
       <ul className="grid gap-4 md:grid-cols-2">
         {mockTests.map((m) => {
           const Icon = ICON[m.skill]

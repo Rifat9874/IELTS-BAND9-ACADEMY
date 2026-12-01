@@ -3,16 +3,21 @@ import { grammarLessons } from './lessons/grammar'
 import { strategyLessons } from './lessons/strategy'
 import { courses } from './courses'
 import { vocabulary } from './vocabulary'
-import { readingPassages } from './reading'
-import { listeningExercises } from './listening'
+import { readingPassages as basicReading } from './reading'
+import { listeningExercises as basicListening } from './listening'
 import { writingTasks } from './writing'
 import { speakingPrompts } from './speaking'
 import { resources } from './resources'
 import { mockTests } from './mockTests'
+import { listeningTest1Parts, listeningTests, readingTest1Passages, readingTests, speakingTests, writingTests } from './tests'
 import type { Lesson, Localized, Question } from './schema'
 
+/** Short drills first, then the parts of the full tests (each part can also be practised on its own). */
+const readingPassages = [...basicReading, ...readingTest1Passages]
+const listeningExercises = [...basicListening, ...listeningTest1Parts]
+
 export const lessons: Lesson[] = [...foundationLessons, ...grammarLessons, ...strategyLessons]
-export { courses, vocabulary, readingPassages, listeningExercises, writingTasks, speakingPrompts, resources, mockTests }
+export { courses, vocabulary, readingPassages, listeningExercises, writingTasks, speakingPrompts, resources, mockTests, listeningTests, readingTests, writingTests, speakingTests }
 
 export const getLesson = (id: string) => lessons.find((l) => l.id === id)
 export const getCourse = (id: string) => courses.find((c) => c.id === id)
@@ -20,6 +25,13 @@ export const getReading = (id: string) => readingPassages.find((r) => r.id === i
 export const getListening = (id: string) => listeningExercises.find((r) => r.id === id)
 export const getWriting = (id: string) => writingTasks.find((r) => r.id === id)
 export const getMock = (id: string) => mockTests.find((m) => m.id === id)
+export const getSpeaking = (id: string) => speakingPrompts.find((s) => s.id === id)
+export const getListeningTest = (id: string) => listeningTests.find((t) => t.id === id)
+export const getReadingTest = (id: string) => readingTests.find((t) => t.id === id)
+export const getWritingTest = (id: string) => writingTests.find((t) => t.id === id)
+export const getSpeakingTest = (id: string) => speakingTests.find((t) => t.id === id)
+/** Ids of passages/parts that belong to a full test (listed separately from the short drills). */
+export const testPartIds = new Set([...listeningTests.flatMap((t) => t.parts), ...readingTests.flatMap((t) => t.passages)])
 
 export const allQuestionsOf = (groups: Array<{ questions: Question[] }>) => groups.flatMap((g) => g.questions)
 

@@ -29,7 +29,7 @@ export function ListeningExerciseView({ ex, mode, attemptKind = 'listening', ref
   const [played, setPlayed] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [showTranscript, setShowTranscript] = useState(false)
-  const lines = ex.script.map((s) => ({ text: s.text, voice: s.voice }))
+  const lines = ex.script.map((s) => ({ text: s.text, voice: s.voice, rate: ex.rate ?? 1 }))
   const exam = mode === 'exam'
   const canPlay = speech.supported && !(exam && played) && speech.status !== 'playing' && speech.status !== 'paused'
   const transcriptVisible = submitted || (!exam && showTranscript) || !speech.supported

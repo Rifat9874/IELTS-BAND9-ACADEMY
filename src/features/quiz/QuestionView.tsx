@@ -71,6 +71,24 @@ export function QuestionView({ q, number, value, onChange, result, showHints }: 
         const opts = ['YES', 'NO', 'NOT GIVEN']
         return <OptionList name={name} options={opts.map((o) => ({ label: o, value: o }))} value={value} onChange={onChange} disabled={submitted} submitted={submitted} correctIndex={opts.indexOf(q.answer)} />
       }
+      case 'pick': {
+        const ok = submitted && value === q.answer
+        return (
+          <div className="flex items-center gap-2">
+            <Select
+              aria-label={`${t('quiz.questionN', { n: number })}: ${t('quiz.choose')}`}
+              value={typeof value === 'string' ? value : ''}
+              disabled={submitted}
+              onChange={(e) => onChange(e.target.value)}
+              className={cn('max-w-full sm:max-w-md', submitted && (ok ? 'border-success bg-success-soft' : 'border-danger bg-danger-soft'))}
+            >
+              <option value="">{t('quiz.choose')}</option>
+              {q.options.map((o) => <option key={o} value={o}>{o}</option>)}
+            </Select>
+            {submitted && (ok ? <CheckCircle2 className="size-5 shrink-0 text-success" aria-hidden /> : <XCircle className="size-5 shrink-0 text-danger" aria-hidden />)}
+          </div>
+        )
+      }
       case 'fill': {
         const [before, after] = q.prompt.split('___')
         return (

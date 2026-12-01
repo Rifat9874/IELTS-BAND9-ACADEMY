@@ -26,6 +26,10 @@ const ReadingPractice = page(() => import('@/pages/Reading'), 'ReadingPractice')
 const WritingList = page(() => import('@/pages/Writing'), 'WritingList')
 const WritingStudio = page(() => import('@/pages/Writing'), 'WritingStudio')
 const Speaking = page(() => import('@/pages/Speaking'), 'Speaking')
+const ListeningTestPage = page(() => import('@/pages/tests/ListeningTest'), 'ListeningTestPage')
+const ReadingTestPage = page(() => import('@/pages/tests/ReadingTest'), 'ReadingTestPage')
+const WritingTestPage = page(() => import('@/pages/tests/WritingTest'), 'WritingTestPage')
+const SpeakingTestPage = page(() => import('@/pages/tests/SpeakingTest'), 'SpeakingTestPage')
 const MockTests = page(() => import('@/pages/MockTests'), 'MockTests')
 const MockRunner = page(() => import('@/pages/MockTests'), 'MockRunner')
 const PracticeHistory = page(() => import('@/pages/PracticeHistory'), 'PracticeHistory')
@@ -67,6 +71,10 @@ export const routes: RouteObject[] = [
       { path: '/vocabulary', element: <Vocabulary /> },
       { path: '/listening', element: <ListeningList /> },
       { path: '/listening/:id', element: <ListeningPractice /> },
+      { path: '/listening/test/:id', element: <ListeningTestPage /> },
+      { path: '/reading/test/:id', element: <ReadingTestPage /> },
+      { path: '/writing/test/:id', element: <WritingTestPage /> },
+      { path: '/speaking/test/:id', element: <SpeakingTestPage /> },
       { path: '/reading', element: <ReadingList /> },
       { path: '/reading/:id', element: <ReadingPractice /> },
       { path: '/writing', element: <WritingList /> },

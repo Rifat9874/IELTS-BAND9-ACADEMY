@@ -66,6 +66,15 @@ export const QuestionSchema = z.discriminatedUnion('type', [
   }),
   z.object({
     ...base,
+    /** Choose one option from a shared list (matching headings, matching information, matching features). */
+    type: z.literal('pick'),
+    prompt: z.string().min(1),
+    options: z.array(z.string().min(1)).min(2),
+    /** Must be one of `options`, exactly. */
+    answer: z.string().min(1),
+  }),
+  z.object({
+    ...base,
     type: z.literal('ordering'),
     prompt: z.string().min(1),
     /** Items in the CORRECT order. The UI shuffles them deterministically. */
@@ -139,7 +148,7 @@ export const ReadingSchema = z.object({
   /** Paragraphs labelled A, B, C… in order. */
   paragraphs: z.array(z.string().min(20)).min(3),
   groups: z
-    .array(z.object({ title: z.string(), instruction: Localized, questions: z.array(QuestionSchema).min(1) }))
+    .array(z.object({ title: z.string(), instruction: Localized, section: z.number().int().positive().optional(), questions: z.array(QuestionSchema).min(1) }))
     .min(1),
 })
 export type ReadingPassage = z.infer<typeof ReadingSchema>
@@ -150,10 +159,14 @@ export const ListeningSchema = z.object({
   part: z.number().int().min(1).max(4),
   level: z.enum(['elementary', 'intermediate', 'upper-intermediate']),
   context: Localized,
+  /** Part 1 and 3 are conversations; Parts 2 and 4 are monologues. */
+  format: z.enum(['dialogue', 'monologue']).optional(),
+  /** Speaking speed for this part (1 = normal). Full tests start slow and speed up part by part. */
+  rate: z.number().min(0.6).max(1.4).optional(),
   /** Spoken lines. Audio is produced with the browser's speech synthesis and disclosed as such. */
   script: z.array(z.object({ speaker: z.string(), voice: z.enum(['a', 'b']), text: z.string().min(1) })).min(4),
   groups: z
-    .array(z.object({ title: z.string(), instruction: Localized, questions: z.array(QuestionSchema).min(1) }))
+    .array(z.object({ title: z.string(), instruction: Localized, section: z.number().int().positive().optional(), questions: z.array(QuestionSchema).min(1) }))
     .min(1),
 })
 export type ListeningExercise = z.infer<typeof ListeningSchema>
@@ -200,6 +213,12 @@ export const SpeakingPromptSchema = z.object({
   cueCard: z.object({ title: z.string(), points: z.array(z.string()).min(3), closing: z.string() }).optional(),
   tips: z.array(Localized).min(1),
   example: z.string().optional(),
+  /** Part 2 cue cards: what kind of topic it is. */
+  category: z.enum(['person', 'place', 'object', 'event', 'experience']).optional(),
+  /** Sample answers for Part 1 and Part 3, one per question, in the same order. */
+  answers: z.array(z.string().min(1)).optional(),
+  /** Part 2: id of the Part 3 discussion that follows this cue card. */
+  followUp: z.string().optional(),
 })
 export type SpeakingPrompt = z.infer<typeof SpeakingPromptSchema>
 
@@ -226,3 +245,26 @@ export const MockTestSchema = z.object({
   description: Localized,
 })
 export type MockTest = z.infer<typeof MockTestSchema>
+
+const testBase = { id: z.string().regex(/^[a-z0-9-]+$/), title: z.string().min(1), description: Localized }
+
+/** A full Listening test: 4 parts × 10 questions, played in order. */
+export const ListeningTestSchema = z.object({ ...testBase, parts: z.array(z.string()).length(4) })
+export type ListeningTest = z.infer<typeof ListeningTestSchema>
+
+/** A full Academic Reading test: 3 passages, 40 questions, 60 minutes. */
+export const ReadingTestSchema = z.object({ ...testBase, passages: z.array(z.string()).length(3) })
+export type ReadingTest = z.infer<typeof ReadingTestSchema>
+
+/** A full Writing test: Task 1 + Task 2 in 60 minutes. */
+export const WritingTestSchema = z.object({ ...testBase, task1: z.string(), task2: z.string() })
+export type WritingTest = z.infer<typeof WritingTestSchema>
+
+/** A full Speaking test: Part 1 questions from one or more topics, a cue card, then the linked discussion. */
+export const SpeakingTestSchema = z.object({
+  ...testBase,
+  part1: z.array(z.object({ id: z.string(), count: z.number().int().positive() })).min(1),
+  part2: z.string(),
+  part3: z.string(),
+})
+export type SpeakingTest = z.infer<typeof SpeakingTestSchema>

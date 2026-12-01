@@ -12,7 +12,10 @@ import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/form'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useI18n } from '@/i18n'
-import { getWriting, writingTasks } from '@/content'
+import { getWriting, writingTasks, writingTests } from '@/content'
+import { ExamFormat } from '@/components/common/ExamFormat'
+import { TestCard } from '@/features/tests/TestShared'
+import { EssayStructure } from '@/features/writing/EssayStructure'
 import { writingCriteria } from '@/content/guide'
 import type { WritingTask } from '@/content/schema'
 import { db, type WritingDraft } from '@/lib/db'
@@ -50,6 +53,15 @@ export function WritingList() {
     <Container className="max-w-5xl">
       <PageHeader title={t('write.title')} subtitle={t('write.subtitle')} crumbs={[{ label: t('nav.writing') }]} />
       <Notice className="mb-6">{t('write.noScore')}</Notice>
+      <ExamFormat skill="writing" className="mb-8" />
+      <h2 className="text-2xl font-semibold">{t('tests.fullTests')}</h2>
+      <p className="mt-1 mb-4 text-muted-foreground">{t('tests.fullTestsDesc')}</p>
+      <ul className="mb-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {writingTests.map((test) => (
+          <TestCard key={test.id} skill="writing" id={test.id} title={test.title} description={test.description} minutes={60} />
+        ))}
+      </ul>
+      <h2 className="mb-4 text-2xl font-semibold">{t('tests.drills')}</h2>
       <Tabs defaultValue="2">
         <TabsList>
           <TabsTrigger value="1">{t('write.task1')} ({n(writingTasks.filter((w) => w.task === 1).length)})</TabsTrigger>
@@ -193,6 +205,7 @@ export function Studio({ task, initial, examMode = false }: { task: WritingTask;
             lang="en"
             className="min-h-[24rem] text-[1.05rem] leading-[1.8]"
           />
+          {task.task === 2 && <EssayStructure text={text} />}
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" onClick={() => void save()} data-testid="save-draft"><Save /> {t('common.save')}</Button>
             {savedAt && <span className="text-sm text-muted-foreground" role="status" data-testid="saved-at">{t('write.savedAt', { time: timeStr })}</span>}
